@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061326">
+<title>LENIX SPORTS | Football Hub</title>
+<style>
+:root{--bg:#061326;--panel:#0c1e36;--panel2:#102849;--line:#203b5d;--green:#20e65b;--blue:#1458b8;--muted:#9db0c8;--white:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{background:#07172b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1150px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;font-style:italic;letter-spacing:1px}.brand span{color:var(--green)}
+.tag{font-size:11px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:6px;overflow:auto;padding:0 14px 12px;max-width:1150px;margin:auto}
+nav button,.btn{border:1px solid var(--line);background:#0c203a;color:var(--white);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--green);color:#03200d;border-color:var(--green)}
+main{max-width:1150px;margin:22px auto;padding:0 16px}
+.hero{border:1px solid #1c4775;border-radius:16px;padding:28px;background:radial-gradient(circle at 85% 20%,#1761a8 0,#102b50 35%,#0a1a30 75%);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.hero h1{font-size:clamp(27px,5vw,45px);margin:0 0 10px}.hero h1 span{color:var(--green)}.hero p{color:#d1e0f4;line-height:1.5;max-width:560px}.ball{font-size:76px;filter:drop-shadow(0 10px 18px #0008)}
+.notice{font-size:12px;color:#c4d2e3;background:#0a1a2d;border:1px solid var(--line);padding:10px 12px;border-radius:9px;margin:14px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}
+.card h3{margin:0 0 12px;font-size:16px}.match{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid #1b3553}
+.match:first-of-type{border-top:0}.teams{font-weight:700}.score{font-size:19px;font-weight:900;color:var(--green);white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{font-size:11px;color:#06210e;background:var(--green);padding:4px 7px;border-radius:20px;font-weight:800}
+.league-list{display:flex;flex-wrap:wrap;gap:8px}.league{background:#102849;border:1px solid var(--line);color:#dceaff;padding:9px 12px;border-radius:20px;cursor:pointer}.league.selected{background:#164c36;border-color:var(--green);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #203b5d}th{color:var(--muted);font-weight:600}
+.prediction{border-left:3px solid var(--green);padding:9px 11px;background:#102641;border-radius:0 8px 8px 0;margin:9px 0;font-size:14px;line-height:1.45}
+input,select{background:#07172b;color:white;border:1px solid var(--line);border-radius:8px;padding:10px;max-width:100%}
+.admin-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.admin-form input{flex:1;min-width:120px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:22px 16px;text-align:center;color:var(--muted);font-size:12px}
+.page{display:none}.page.active{display:block}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px}.ball{font-size:55px}.top{padding:12px}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">⚽ LENIX <span>SPORTS</span></div><div class="tag">FOLLOW • ANALYZE • ENJOY FOOTBALL</div></div><span class="pill">FREE DEMO</span></div>
+ <nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button><button data-page="fixtures">Fixtures</button><button data-page="predictions">Predictions</button><button data-page="tables">League table</button><button data-page="admin">Admin demo</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div><h1>WELCOME TO<br><span>LENIX SPORTS</span></h1><p>Your football information hub. Follow fixtures, explore team form and compare match statistics.</p><button class="btn primary" onclick="showPage('fixtures')">Explore fixtures →</button></div><div class="ball">⚽</div></div>
+ <div class="notice">DEMO WEBSITE: Match information below is fictional sample content, not live scores or guaranteed predictions.</div>
+ <div class="section-head"><h2>Today's sample fixtures</h2><span class="muted">Demo data</span></div>
+ <div class="grid">
+  <div class="card"><h3>🏆 Premier League</h3><div class="match"><div><div class="teams">Arsenal vs Chelsea</div><div class="meta">Today • 18:30 EAT</div></div><span class="pill">Preview</span></div><div class="match"><div><div class="teams">Liverpool vs Man City</div><div class="meta">Tomorrow • 20:00 EAT</div></div><span class="pill">Upcoming</span></div></div>
+  <div class="card"><h3>📊 Match centre</h3><div class="match"><div><div class="teams">Team form</div><div class="meta">Compare recent results</div></div><strong>→</strong></div><div class="match"><div><div class="teams">Head-to-head</div><div class="meta">Review previous meetings</div></div><strong>→</strong></div></div>
+  <div class="card"><h3>💡 Analysis of the day</h3><p class="muted">Look at recent form, home and away performance, injuries and previous meetings before making a match assessment.</p><button class="btn" onclick="showPage('predictions')">Read analysis</button></div>
+ </div>
+</section>
+<section id="fixtures" class="page">
+ <div class="section-head"><h2>Football fixtures</h2><span class="muted">Illustrative sample schedule</span></div>
+ <div class="league-list" id="leagueFilters"><button class="league selected" data-league="All">All leagues</button><button class="league" data-league="Premier League">Premier League</button><button class="league" data-league="LaLiga">LaLiga</button><button class="league" data-league="Serie A">Serie A</button></div>
+ <div class="card" style="margin-top:14px" id="fixtureList"></div>
+</section>
+<section id="predictions" class="page">
+ <div class="section-head"><h2>Match analysis & predictions</h2><span class="muted">Educational opinions, not guarantees</span></div>
+ <div class="grid">
+  <div class="card"><h3>Arsenal vs Chelsea</h3><div class="prediction">Sample view: Arsenal's home performance could be an important factor to examine.</div><p class="muted">Check current team news and recent results before forming your own view.</p></div>
+  <div class="card"><h3>Liverpool vs Man City</h3><div class="prediction">Sample view: Compare each team's recent scoring and defensive records.</div><p class="muted">This is illustrative analysis, not a live forecast.</p></div>
+  <div class="card"><h3>How to assess a match</h3><div class="prediction">Review form, goals scored, goals conceded, home/away records and squad availability.</div><p class="muted">No prediction is certain.</p></div>
+ </div>
+</section>
+<section id="tables" class="page">
+ <div class="section-head"><h2>Sample league table</h2><span class="muted">Fictional demo standings</span></div>
+ <div class="card"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>GD</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>Liverpool</td><td>12</td><td>+18</td><td>31</td></tr><tr><td>2</td><td>Arsenal</td><td>12</td><td>+16</td><td>29</td></tr><tr><td>3</td><td>Man City</td><td>12</td><td>+15</td><td>28</td></tr><tr><td>4</td><td>Chelsea</td><td>12</td><td>+8</td><td>23</td></tr></tbody></table></div>
+</section>
+<section id="admin" class="page">
+ <div class="section-head"><h2>Admin demo</h2><span class="pill">Local only</span></div>
+ <div class="card"><h3>Add a sample fixture</h3><p class="muted">This demo form adds a fixture in this browser session only. It does not publish to a server.</p>
+ <div class="admin-form"><input id="homeTeam" placeholder="Home team"><input id="awayTeam" placeholder="Away team"><input id="matchTime" placeholder="Date / time"><select id="matchLeague"><option>Premier League</option><option>LaLiga</option><option>Serie A</option></select><button class="btn primary" onclick="addFixture()">Add fixture</button></div><p id="adminMessage" class="muted" aria-live="polite"></p></div>
+</section>
+</main>
+<footer>© 2026 LENIX SPORTS • Football information and analysis demo<br>Sample data only • No deposits, wagers or cash prizes</footer>
+<script>
+const fixtures=[
+ {home:"Arsenal",away:"Chelsea",time:"Today • 18:30 EAT",league:"Premier League"},
+ {home:"Liverpool",away:"Man City",time:"Tomorrow • 20:00 EAT",league:"Premier League"},
+ {home:"Real Madrid",away:"Barcelona",time:"Saturday • 21:00 EAT",league:"LaLiga"},
+ {home:"Inter Milan",away:"AC Milan",time:"Sunday • 19:45 EAT",league:"Serie A"}
+];
+let selectedLeague="All";
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll(".league").forEach(b=>b.addEventListener("click",()=>{selectedLeague=b.dataset.league;document.querySelectorAll(".league").forEach(x=>x.classList.toggle("selected",x===b));renderFixtures();}));
+function renderFixtures(){const list=document.getElementById("fixtureList");const shown=fixtures.filter(f=>selectedLeague==="All"||f.league===selectedLeague);list.innerHTML=shown.length?shown.map(f=>`<div class="match"><div><div class="teams">${escapeHTML(f.home)} vs ${escapeHTML(f.away)}</div><div class="meta">${escapeHTML(f.league)} • ${escapeHTML(f.time)}</div></div><span class="pill">Preview</span></div>`).join(""):"<p class='muted'>No sample fixtures in this league yet.</p>";}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addFixture(){const home=document.getElementById("homeTeam").value.trim(),away=document.getElementById("awayTeam").value.trim(),time=document.getElementById("matchTime").value.trim(),league=document.getElementById("matchLeague").value;const msg=document.getElementById("adminMessage");if(!home||!away||!time){msg.textContent="Please enter both teams and a date/time.";return;}fixtures.push({home,away,time,league});["homeTeam","awayTeam","matchTime"].forEach(id=>document.getElementById(id).value="");msg.textContent="Sample fixture added to this browser session.";renderFixtures();}
+renderFixtures();
+</script>
+</body>
+</html>
